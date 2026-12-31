@@ -1,9 +1,9 @@
 {
-  "name": "paseo-message-index",
+  "name": "paseo-prompt-history",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
-  "repository": "github:tomups/paseo-message-index",
+  "repository": "github:tomups/paseo-prompt-history",
   "files": [
     "paseo-plugin.json",
     "OVERVIEW.md",

@@ -3,7 +3,7 @@ import type { usePaseo } from "@getpaseo/plugin/client";
 type AgentHandle = ReturnType<ReturnType<typeof usePaseo>["agents"]["ref"]>;
 export type Timeline = Pick<AgentHandle["timeline"], "listPrompts" | "search">;
 
-/** The messages the user sent in this chat, newest first. With a query, those whose text has it. */
+/** The prompts the user sent in this chat, newest first. With a query, those whose text has it. */
 export async function findPrompts(timeline: Timeline, query: string, signal: AbortSignal) {
   if (query) {
     // Each search reads the whole chat on the host, so wait for a pause in typing.

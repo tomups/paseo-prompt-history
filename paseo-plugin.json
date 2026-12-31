@@ -1,7 +1,7 @@
 {
-  "id": "message-index",
-  "name": "Message index",
-  "description": "Lists and searches the messages you sent in a chat, and jumps to the one you pick",
+  "id": "prompt-history",
+  "name": "Prompt history",
+  "description": "Lists and searches the prompts you sent in a chat, and jumps to the one you pick",
   "icon": "assets/icon.png",
   "media": ["assets/screenshot.png", "assets/search.png"],
   "requirements": {

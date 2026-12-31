@@ -10,13 +10,13 @@ import { Pressable, Text, TextInput, View } from "react-native";
 import { findPrompts } from "./prompts";
 import { jumpToMessage } from "./web";
 
-export function MessageIndex(view: PluginSidebarViewProps) {
+export function PromptHistory(view: PluginSidebarViewProps) {
   const { agent } = view.active;
-  if (!agent) return <Note theme={view.theme}>Open a chat to see the messages you sent in it.</Note>;
-  return <SentMessages key={agent.key} agent={agent} {...view} />;
+  if (!agent) return <Note theme={view.theme}>Open a chat to see the prompts you sent in it.</Note>;
+  return <SentPrompts key={agent.key} agent={agent} {...view} />;
 }
 
-function SentMessages({ agent, theme, dismiss }: PluginSidebarViewProps & { agent: AgentRef }) {
+function SentPrompts({ agent, theme, dismiss }: PluginSidebarViewProps & { agent: AgentRef }) {
   const paseo = usePaseo();
   const toast = useToast();
   const [search, setSearch] = useState("");
@@ -24,7 +24,7 @@ function SentMessages({ agent, theme, dismiss }: PluginSidebarViewProps & { agen
   const query = search.trim();
   const timeline = useMemo(() => paseo.agents.ref(agent).timeline, [paseo, agent]);
   const { data, error, refetch } = useQuery({
-    queryKey: ["sent-messages", agent.key, query],
+    queryKey: ["sent-prompts", agent.key, query],
     queryFn: ({ signal }) => findPrompts(timeline, query, signal),
     placeholderData: keepPreviousData,
   });
@@ -43,7 +43,7 @@ function SentMessages({ agent, theme, dismiss }: PluginSidebarViewProps & { agen
     dismiss();
     setJumpingTo(seq);
     if (!(await jumpToMessage(agent.id, seq).catch(() => false))) {
-      toast.error("Could not jump to that message. Check for an update of the Message index plugin.");
+      toast.error("Could not jump to that prompt. Check for an update of the Prompt history plugin.");
     }
     setJumpingTo((current) => (current === seq ? null : current));
   }
@@ -52,9 +52,9 @@ function SentMessages({ agent, theme, dismiss }: PluginSidebarViewProps & { agen
   return (
     <View style={{ flex: 1, minHeight: 0 }}>
       <TextInput
-        accessibilityLabel="Search your messages"
+        accessibilityLabel="Search your prompts"
         inputMode="search"
-        placeholder="Search your messages"
+        placeholder="Search your prompts"
         placeholderTextColor={colors.foregroundMuted}
         value={search}
         onChangeText={setSearch}
@@ -70,9 +70,9 @@ function SentMessages({ agent, theme, dismiss }: PluginSidebarViewProps & { agen
         }}
       />
       {error ? (
-        <Note theme={theme}>{`Could not load your messages. ${error.message}`}</Note>
+        <Note theme={theme}>{`Could not load your prompts. ${error.message}`}</Note>
       ) : data?.length === 0 ? (
-        <Note theme={theme}>{query ? "No messages found." : "You have not sent any messages yet."}</Note>
+        <Note theme={theme}>{query ? "No prompts found." : "You have not sent any prompts yet."}</Note>
       ) : (
         <FlatList
           data={data}

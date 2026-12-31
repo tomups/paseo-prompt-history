@@ -2,7 +2,7 @@ import type { PluginClientContext } from "@getpaseo/plugin/client";
 import { SidebarRow } from "@getpaseo/plugin/client/ui";
 import { useSyncExternalStore } from "react";
 import { Platform } from "react-native";
-import { MessageIndex } from "./client/message-index";
+import { PromptHistory } from "./client/prompt-history";
 
 export default function contribute(client: PluginClientContext) {
   // Paseo's iOS and Android chats have nothing that can scroll to a message.
@@ -15,25 +15,25 @@ export default function contribute(client: PluginClientContext) {
         const stop = sidebarView.subscribe(onChange);
         return () => void stop();
       },
-      () => sidebarView.isActive("messages"),
+      () => sidebarView.isActive("prompts"),
     );
     return (
       <SidebarRow
         icon="TableOfContents"
         active={active}
-        onPress={() => void sidebarView.toggle("messages")}
+        onPress={() => void sidebarView.toggle("prompts")}
       />
     );
   }
 
   const cleanups = [
     client.addSidebarView({
-      id: "messages",
-      title: "Message index",
-      description: "The messages you sent in the open chat. Press one to jump to it.",
-      Component: MessageIndex,
+      id: "prompts",
+      title: "Prompt history",
+      description: "The prompts you sent in the open chat. Press one to jump to it.",
+      Component: PromptHistory,
     }),
-    client.addSidebarHeaderItem({ id: "toggle", title: "Message index", Component: ToggleItem }),
+    client.addSidebarHeaderItem({ id: "toggle", title: "Prompt history", Component: ToggleItem }),
   ];
   return () => {
     for (const cleanup of cleanups) void cleanup();
